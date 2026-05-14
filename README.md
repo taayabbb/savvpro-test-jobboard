@@ -1,83 +1,45 @@
-# Step-by-Step Guide: How to Fork, Clone, and Submit Your Assessment
+# JobBoard Pro
 
-**Repository:** https://github.com/savvpro/savvpro-test-jobboard
+A full-stack job listing and application management platform built with FastAPI and Next.js.
 
----
+## Tech Stack
+- Backend: Python, FastAPI, SQLAlchemy, SQLite
+- Frontend: Next.js 14, TypeScript, Tailwind CSS
+- Testing: pytest, httpx
 
-## Step 1: Fork the Repository
+## Prerequisites
+- Python 3.11+
+- Node.js 18+
 
-1. Go to the repository: https://github.com/savvpro/savvpro-test-jobboard
-2. Click the **Fork** button in the top-right corner.
-3. This will create a copy of the repository in your GitHub account.
+## Backend Setup
+cd backend
+pip3 install -r requirements.txt
+python3 -m uvicorn main:app --reload --port 8000
 
----
+API available at: http://localhost:8000
+Swagger docs at: http://localhost:8000/docs
 
-## Step 2: Clone Your Fork
+## Frontend Setup
+cd frontend
+npm install
+npm run dev
 
-1. Open your forked repository in your GitHub account.
-2. Click the green **Code** button and copy the URL.
-3. Run the following commands:
+App available at: http://localhost:3000
 
-```bash
-git clone https://github.com/your-username/savvpro-test-jobboard.git
-cd savvpro-test-jobboard
-```
+## Running Tests
+cd backend
+pip3 install pytest httpx
+python3 -m pytest ../tests/ -v
 
----
+## Pages
+- / — Browse and search job listings
+- /jobs/[id] — Job detail and apply form
+- /jobs/[id]/applications — Applications pipeline with status workflow
+- /dashboard — Analytics dashboard
 
-## Step 3: Read the Task
-
-Open and read **TASK.md** carefully before writing any code.
-
-- TASK.md URL: https://github.com/savvpro/savvpro-test-jobboard/blob/main/TASK.md
-
----
-
-## Step 4: Create a New Branch
-
-Branch pattern: `candidate-<your-github-username>`
-
-```bash
-git checkout -b candidate-<your-github-username>
-```
-
-**Example:**
-```bash
-git checkout -b candidate-johndoe
-```
-
----
-
-## Step 5: Complete the Task
-
-Build the full application on your branch.
-
----
-
-## Step 6: Push Your Branch
-
-```bash
-git add .
-git commit -m "feat: complete JobBoard assessment"
-git push origin candidate-<your-github-username>
-```
-
----
-
-## Step 7: Create a Pull Request
-
-1. Go to your **forked** repository on GitHub (`https://github.com/your-username/savvpro-test-jobboard`).
-2. Click **Compare & pull request** (GitHub will show this banner after you push your branch).
-3. Ensure the following settings in the PR form:
-   - **Base repository:** `savvpro/savvpro-test-jobboard` ← the original repo
-   - **Base branch:** `main`
-   - **Head repository:** `your-username/savvpro-test-jobboard` ← your fork
-   - **Compare branch:** `candidate-<your-github-username>`
-4. Use the title: `feat: complete JobBoard assessment`
-5. Submit the pull request.
-
-> 💡 **Tip:** If you don't see the banner, go to the original repo (`savvpro/savvpro-test-jobboard`), click the **Pull requests** tab, then click **New pull request** → **compare across forks**.
-
----
-
-> ⚠️ **Important:** No submissions will be accepted after the deadline.
+## Key Design Decisions
+- Duplicate applications blocked permanently (same email + job = 409)
+- Pending applications auto-rejected when job is closed
+- max_applicants cap keeps listing open but blocks new applications
+- No authentication — manager actions are trust-based per spec
+- SQLite stored at backend/jobboard.db (excluded from git)
